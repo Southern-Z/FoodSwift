@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.njust.foodswift.mapper.OrderProductDao">
+
+    <insert id="insertOrderProduct" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO order_product
+            (ORDER_ID, PRODUCT_ID, QUANTITY, UNIT_PRICE, PRODUCT_NAME, PRODUCT_TYPE, PRODUCT_URL)
+        VALUES
+            (#{orderId},#{productId},#{quantity},#{unitPrice},#{productName},#{productType},#{productUrl})
+    </insert>
+
+    <select id="selectOrderByOrderId" resultType="com.njust.foodswift.entity.OrderProduct">
+        SELECT *
+        FROM order_product
+        WHERE ORDER_ID=#{orderId}
+    </select>
+</mapper>

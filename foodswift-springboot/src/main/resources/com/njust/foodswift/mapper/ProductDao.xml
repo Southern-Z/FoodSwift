@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.njust.foodswift.mapper.ProductDao">
+    <insert id="insertProduct" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product
+        (BUSINESS_ID, NAME, TYPE, DESCRIPTION, URL,STOCK,PRICE)
+        VALUES
+        (#{businessId},#{name},#{type},#{description},#{url},#{stock},#{price})
+    </insert>
+    <delete id="deleteProduct">
+        DELETE FROM product
+        WHERE ID=#{Id}
+    </delete>
+
+    <select id="SelectAllProduct" resultType="com.njust.foodswift.entity.Product">
+        SELECT *
+        FROM product
+    </select>
+
+
+    <update id="updateProduct">
+        UPDATE product
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="businessId != null">BUSINESS_ID = #{businessId},</if>
+            <if test="url != null">url = #{url},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.njust.foodswift.entity.Product">
+        SELECT *
+        FROM product
+        WHERE ID=#{Id}
+    </select>
+    <select id="selectByBusinessId" resultType="com.njust.foodswift.entity.Product">
+        SELECT *
+        FROM product
+        WHERE BUSINESS_ID=#{businessId}
+    </select>
+</mapper>

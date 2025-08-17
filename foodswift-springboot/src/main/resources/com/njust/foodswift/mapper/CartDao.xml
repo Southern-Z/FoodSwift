@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.njust.foodswift.mapper.CartDao">
+
+    <!-- 包含Product关联的结果映射 -->
+    <resultMap id="CartWithProductResultMap" type="com.njust.foodswift.entity.Cart">
+        <association property="product" column="product_id" javaType="com.njust.foodswift.entity.Product" select="com.njust.foodswift.mapper.ProductDao.selectById"/>
+    </resultMap>
+
+    <insert id="addCart" useGeneratedKeys="true" keyProperty="id">
+        insert into cart
+            (customer_id, product_id, quantity)
+        VALUES
+            (#{customerId},#{productId},#{quantity})
+    </insert>
+
+    <delete id="deleteCartById">
+        DELETE FROM cart
+        WHERE CUSTOMER_ID=#{customerId}
+    </delete>
+
+    <select id="selectCartById" resultMap="CartWithProductResultMap">
+        SELECT *
+        FROM cart
+        WHERE CUSTOMER_ID=#{customerId}
+    </select>
+
+    <delete id="deleteCartByProductId">
+        DELETE FROM cart
+        WHERE PRODUCT_ID=#{productId}
+    </delete>
+
+    <update id="updateCart">
+        UPDATE cart
+        SET
+            quantity = #{quantity}
+        WHERE
+            customer_id = #{customerId}
+          AND product_id = #{productId}
+    </update>
+</mapper>

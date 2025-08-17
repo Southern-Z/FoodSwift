@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.njust.foodswift.mapper.UserDao">
+    <insert id="insertUser">
+        INSERT INTO user
+        (USER_NAME, PASSWORD, USER_TYPE, NAME, GENDER, TELEPHONE, URL, BALANCE, STATUS, ADDRESS, IDCARD, SHOPNAME, BIRTHDAY, VTYPE, VBRAND)
+        VALUES
+        (#{userName},#{password},#{userType},#{name},#{gender},#{telephone},#{url},#{balance},#{status},#{address},#{idCard},#{shopName},#{birthday},#{vType},#{vBrand})
+    </insert>
+    <update id="updateAvatar">
+        UPDATE user
+        set URL=#{avatarUrl}
+        WHERE ID=#{customerId}
+    </update>
+    <update id="updateUser">
+        UPDATE user
+        <set>
+            <if test="name != null">NAME=#{name},</if>
+            <if test="gender != null">GENDER=#{gender},</if>
+            <if test="telephone != null">TELEPHONE=#{telephone},</if>
+            <if test="birthday != null">BIRTHDAY=#{birthday},</if>
+            <if test="address != null">ADDRESS=#{address},</if>
+            <if test="password != null">PASSWORD=#{password},</if>
+        </set>
+        WHERE ID=#{id}
+    </update>
+    <update id="updateBalance">
+        UPDATE user
+            set BALANCE=#{balance}
+        WHERE ID=#{customerId}
+    </update>
+    <update id="updateStatus">
+        UPDATE user
+            SET STATUS=#{status}
+        WHERE ID=#{Id}
+    </update>
+
+    <select id="findByUsername" resultType="com.njust.foodswift.entity.User" >
+        SELECT *
+        FROM user
+        WHERE USER_NAME=#{username} AND PASSWORD=#{password}
+    </select>
+    <select id="findById" resultType="com.njust.foodswift.entity.User">
+        SELECT *
+        FROM user
+        WHERE ID=#{Id}
+    </select>
+    <select id="selectAll" resultType="com.njust.foodswift.entity.User">
+        SELECT *
+        FROM user
+    </select>
+</mapper>

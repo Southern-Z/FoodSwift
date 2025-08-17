@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.njust.foodswift.mapper.CommentDao">
+
+    <resultMap id="CommentWithImages" type="com.njust.foodswift.entity.Comment">
+        <!-- 评论表字段映射 -->
+        <id property="id" column="c_ID"/>
+        <result property="customerId" column="c_CUSTOMER_ID"/>
+        <result property="customerName" column="c_CUSTOMER_NAME"/>
+        <result property="rating" column="c_RATING"/>
+        <result property="time" column="c_TIME"/>
+        <result property="content" column="c_CONTENT"/>
+        <result property="likes" column="c_LIKES"/>
+        <result property="dislikes" column="c_DISLIKES"/>
+
+        <!-- 嵌套图片集合 -->
+        <collection property="images" ofType="com.njust.foodswift.entity.CommentImage">
+            <id property="id" column="ci_ID"/>
+            <result property="commentId" column="ci_COMMENT_ID"/>
+            <result property="imageUrl" column="ci_IMAGE_URL"/>
+            <result property="sortOrder" column="ci_SORT_ORDER"/>
+        </collection>
+    </resultMap>
+
+    <select id="selectAll" resultMap="CommentWithImages">
+        SELECT
+            -- 评论表字段（前缀c_）
+            c.ID AS c_ID,
+            c.CUSTOMER_ID AS c_CUSTOMER_ID,
+            c.CUSTOMER_NAME AS c_CUSTOMER_NAME,
+            c.RATING AS c_RATING,
+            c.TIME AS c_TIME,
+            c.CONTENT AS c_CONTENT,
+            c.LIKES AS c_LIKES,
+            c.DISLIKES AS c_DISLIKES,
+
+            -- 评论图片表字段（前缀ci_）
+            ci.ID AS ci_ID,
+            ci.COMMENT_ID AS ci_COMMENT_ID,
+            ci.IMAGE_URL AS ci_IMAGE_URL,
+            ci.SORT_ORDER AS ci_SORT_ORDER
+
+        FROM COMMENT c
+                 LEFT JOIN COMMENT_IMAGE ci ON c.ID = ci.COMMENT_ID
+        ORDER BY c.TIME DESC
+    </select>
+    <select id="getById" resultType="com.njust.foodswift.entity.Comment">
+        SELECT *
+        FROM comment
+        WHERE ID=#{id}
+    </select>
+
+
+    <update id="update" parameterType="com.njust.foodswift.entity.Comment">
+        UPDATE comment
+        <set>
+            <if test="customerId != null">CUSTOMER_ID = #{customerId},</if>
+            <if test="customerName != null">CUSTOMER_NAME = #{customerName},</if>
+            <if test="rating != null">RATING = #{rating},</if>
+            <if test="time != null">TIME = #{time},</if>
+            <if test="content != null">CONTENT = #{content},</if>
+            <if test="likes != null">LIKES = #{likes},</if>
+            <if test="dislikes != null">DISLIKES = #{dislikes},</if>
+        </set>
+        WHERE ID = #{id}
+    </update>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO comment
+            (CUSTOMER_ID, CUSTOMER_NAME, RATING, TIME, CONTENT,LIKES,DISLIKES)
+        VALUES
+            (#{customerId},#{customerName},#{rating},#{time},#{content},#{likes},#{dislikes})
+    </insert>
+
+</mapper>

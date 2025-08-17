@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.njust.foodswift.mapper.WalletFlowDao">
+
+    <select id="getById" resultType="com.njust.foodswift.entity.WalletFlow">
+        SELECT *
+        FROM wallet_flow
+        WHERE USER_ID=#{id} AND USER_TYPE=#{userType}
+        ORDER BY trade_time DESC
+    </select>
+    <select id="selectAll" resultType="com.njust.foodswift.entity.WalletFlow">
+        SELECT *
+        FROM wallet_flow
+        ORDER BY trade_time DESC
+    </select>
+
+    <insert id="insertWalletFlow" useGeneratedKeys="true" keyProperty="id">
+        insert into wallet_flow
+            (USER_ID, USER_TYPE, AMOUNT, TYPE, TRADE_NO, TRADE_TIME, RELATED_ORDER)
+        values
+            (#{userId},#{userType},#{amount},#{type},#{tradeNo},#{tradeTime},#{relatedOrder})
+    </insert>
+
+</mapper>
